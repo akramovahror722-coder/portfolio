@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpensePro AI | Enterprise Moliyaviy Boshqaruv & Tahlil Tizimi</title>
+    <!-- Google Fonts Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50: '#eef2ff', 100: '#e0e7ff', 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons 6.5 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Chart.js Graphics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+    <!-- ====================================================================
+         HEADER & TOP NAVIGATION
+         ==================================================================== -->
+    <header class="header-glass sticky top-0 z-40 border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="header-main-row h-16 flex items-center justify-between gap-4">
+                
+                <!-- Logo & Brand Badge -->
+                <div id="header-brand" class="flex items-center space-x-3 cursor-pointer select-none" onclick="switchMainTab('dashboard')">
+                    <div class="bg-gradient-to-tr from-brand-600 to-indigo-500 text-white p-2.5 rounded-xl shadow-lg shadow-indigo-500/30 flex items-center justify-center">
+                        <i class="fa-solid fa-brain text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xl font-black bg-gradient-to-r from-brand-400 via-indigo-200 to-white bg-clip-text text-transparent tracking-tight">
+                                ExpensePro AI
+                            </span>
+                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-500/20 text-brand-300 border border-brand-500/30">
+                                v3.5 Enterprise
+                            </span>
+                        </div>
+                        <p class="text-[10px] text-slate-400 font-medium hidden sm:block">Intellektual Moliya & Tahlil Markazi</p>
+                    </div>
+                </div>
+
+                <!-- Main Desktop Navigation Tabs -->
+                <nav class="header-main-nav hidden xl:flex items-center space-x-1 bg-slate-900/60 p-1 rounded-xl border border-slate-800">
+                    <button class="nav-tab-btn active" data-tab="dashboard" onclick="switchMainTab('dashboard')">
+                        <i class="fa-solid fa-chart-pie text-xs"></i> Dashboard
+                    </button>
+                    <button class="nav-tab-btn" data-tab="wallets" onclick="switchMainTab('wallets')">
+                        <i class="fa-solid fa-wallet text-xs"></i> Hamyonlar
+                    </button>
+                    <button class="nav-tab-btn" data-tab="goals" onclick="switchMainTab('goals')">
+                        <i class="fa-solid fa-bullseye text-xs"></i> Maqsadlar
+                    </button>
+                    <button class="nav-tab-btn" data-tab="analytics" onclick="switchMainTab('analytics')">
+                        <i class="fa-solid fa-chart-line text-xs"></i> Analitika
+                    </button>
+                    <button class="nav-tab-btn" data-tab="ai-advisor" onclick="switchMainTab('ai-advisor')">
+                        <i class="fa-solid fa-wand-magic-sparkles text-xs text-amber-400"></i> AI Maslahatchi
+                    </button>
+                    <button class="nav-tab-btn" data-tab="recurring" onclick="switchMainTab('recurring')">
+                        <i class="fa-solid fa-repeat text-xs"></i> Obunalar
+                    </button>
+                </nav>
+
+                <!-- Right Header Actions -->
+                <div class="header-actions flex items-center space-x-2.5">
+                    
+                    <!-- Search Shortcut (Ctrl + K) -->
+                    <button id="open-command-palette-btn" class="header-search hidden sm:flex items-center gap-2 bg-slate-800/80 hover:bg-slate-700/80 text-slate-400 hover:text-slate-200 px-3 py-1.5 rounded-xl text-xs border border-slate-700 transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>Qidiruv</span>
+                        <kbd class="bg-slate-900 px-1.5 py-0.5 rounded text-[10px] text-slate-400 border border-slate-700">Ctrl+K</kbd>
+                    </button>
+
+                    <!-- Valyuta Tanlagich -->
+                    <select id="currency-select" class="bg-slate-800 text-xs text-slate-200 font-semibold px-2.5 py-1.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 cursor-pointer">
+                        <option value="UZS">UZS (so'm)</option>
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+
+                    <!-- Til Tanlagich -->
+                    <select id="language-select" class="bg-slate-800 text-xs text-slate-200 font-semibold px-2.5 py-1.5 rounded-xl border border-slate-700 focus:outline-none focus:border-brand-500 cursor-pointer" aria-label="Tilni tanlash">
+                        <option value="uz">UZ</option>
+                        <option value="ru">RU</option>
+                    </select>
+
+                    <!-- Bildirishnomalar (Notification Bell) -->
+                    <div class="relative">
+                        <button id="notif-btn" class="relative p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+                            <i class="fa-solid fa-bell text-sm"></i>
+                            <span id="notif-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+                        </button>
+                        
+                        <!-- Notification Dropdown -->
+                        <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-80 bg-slate-800 border border-slate-700 rounded-2xl shadow-2xl z-50 p-4 divide-y divide-slate-700/50">
+                            <div class="flex items-center justify-between pb-3">
+                                <h4 class="text-xs font-bold text-slate-200 uppercase tracking-wider">Xabarnomalar</h4>
+                                <button onclick="clearNotifications()" class="text-[11px] text-brand-400 hover:underline">Tozalash</button>
+                            </div>
+                            <div id="notif-list" class="pt-2 space-y-2.5 max-h-64 overflow-y-auto">
+                                <!-- Dynamic notifications -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tezkor Tranzaksiya Qo'shish Tugmasi -->
+                    <button onclick="openModal('modal-transaction')" class="header-transaction-btn btn-primary text-xs py-2 px-3 sm:px-4 shadow-lg shadow-brand-500/20">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                        <span class="hidden sm:inline font-bold">Amaliyot</span>
+                    </button>
+
+                    <!-- Theme Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Mavzuni almashtirish">
+                        <i class="fa-solid fa-moon text-sm" id="theme-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Bar (Scrollable) -->
+            <div class="xl:hidden flex items-center space-x-2 py-2 overflow-x-auto border-t border-slate-800/80 no-scrollbar">
+                <button class="nav-tab-btn active text-xs py-1 px-2.5" data-tab="dashboard" onclick="switchMainTab('dashboard')">
+                    <i class="fa-solid fa-chart-pie"></i> Dashboard
+                </button>
+                <button class="nav-tab-btn text-xs py-1 px-2.5" data-tab="wallets" onclick="switchMainTab('wallets')">
+                    <i class="fa-solid fa-wallet"></i> Hamyonlar
+                </button>
+                <button class="nav-tab-btn text-xs py-1 px-2.5" data-tab="goals" onclick="switchMainTab('goals')">
+                    <i class="fa-solid fa-bullseye"></i> Maqsadlar
+                </button>
+                <button class="nav-tab-btn text-xs py-1 px-2.5" data-tab="analytics" onclick="switchMainTab('analytics')">
+                    <i class="fa-solid fa-chart-line"></i> Analitika
+                </button>
+                <button class="nav-tab-btn text-xs py-1 px-2.5" data-tab="ai-advisor" onclick="switchMainTab('ai-advisor')">
+                    <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> AI
+                </button>
+                <button class="nav-tab-btn text-xs py-1 px-2.5" data-tab="recurring" onclick="switchMainTab('recurring')">
+                    <i class="fa-solid fa-repeat"></i> Obunalar
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====================================================================
+         MAIN BODY CONTENT TABS
+         ==================================================================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- ================================================================
+             TAB 1: DASHBOARD
+             ================================================================ -->
+        <section id="tab-dashboard" class="tab-content active space-y-8">
+            
+            <!-- Tezkor Moliyaviy Holat (6 ta KPI Kartochkalari) -->
+            <div class="grid grid-cols-2 lg:grid-cols-6 gap-4">
+                
+                <!-- 1. Jami Balans -->
+                <div class="kpi-tile col-span-2 sm:col-span-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sof Jami Balans</span>
+                        <div class="p-2 bg-indigo-500/10 text-brand-400 rounded-lg"><i class="fa-solid fa-scale-balanced"></i></div>
+                    </div>
+                    <h3 id="total-balance" class="text-2xl font-black text-slate-100 mt-2 break-words">0 so'm</h3>
+                    <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                        <i class="fa-solid fa-wallet text-[10px]"></i> Barcha hamyonlar kesimida
+                    </p>
+                </div>
+
+                <!-- 2. Jami Kirim (Daromad) -->
+                <div class="kpi-tile col-span-2 sm:col-span-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Jami Kirim</span>
+                        <div class="p-2 bg-emerald-500/10 text-emerald-400 rounded-lg"><i class="fa-solid fa-arrow-trend-up"></i></div>
+                    </div>
+                    <h3 id="total-income" class="text-lg font-black text-emerald-400 mt-2 break-words">0 so'm</h3>
+                    <p class="text-[10px] text-slate-400 mt-1">Maosh va barcha tushumlar</p>
+                </div>
+
+                <!-- 3. Jami Chiqim (Xarajat) -->
+                <div class="kpi-tile col-span-2 sm:col-span-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Jami Chiqim</span>
+                        <div class="p-2 bg-rose-500/10 text-rose-400 rounded-lg"><i class="fa-solid fa-arrow-trend-down"></i></div>
+                    </div>
+                    <h3 id="total-expense" class="text-lg font-black text-rose-400 mt-2 break-words">0 so'm</h3>
+                    <p class="text-[10px] text-slate-400 mt-1">Sarf-xarajatlar yig'indisi</p>
+                </div>
+
+                <!-- 4. Jamg'arma Darajasi (Savings Rate) -->
+                <div class="kpi-tile col-span-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-400">Jamg'arma %</span>
+                        <div class="p-1.5 bg-cyan-500/10 text-cyan-400 rounded-lg"><i class="fa-solid fa-piggy-bank text-xs"></i></div>
+                    </div>
+                    <h3 id="savings-rate" class="text-lg font-black text-cyan-400 mt-2">0%</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">Daromaddan qoldiq</p>
+                </div>
+
+                <!-- 5. Moliyaviy Salomatlik (Health Score) -->
+                <div class="kpi-tile col-span-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">AI Score</span>
+                        <div class="p-1.5 bg-amber-500/10 text-amber-400 rounded-lg"><i class="fa-solid fa-shield-heart text-xs"></i></div>
+                    </div>
+                    <h3 id="health-score-badge" class="text-lg font-black text-amber-400 mt-2">85/100</h3>
+                    <p class="text-[10px] text-slate-500 mt-1">A'lo holatda</p>
+                </div>
+
+            </div>
+
+            <!-- Tezkor Hamyonlar Ko'rinishi (Horizontal Slider) -->
+            <div>
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+                        <i class="fa-solid fa-credit-card text-brand-400"></i> Faol Hamyonlar & Kartalar
+                    </h3>
+                    <button onclick="switchMainTab('wallets')" class="text-xs text-brand-400 hover:text-brand-300 font-semibold flex items-center gap-1">
+                        Barchasini ko'rish <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+                <div id="dashboard-wallets-carousel" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Dynamic wallet cards inserted by JS -->
+                </div>
+            </div>
+
+            <!-- Ikki Asosiy Ustun: Tranzaksiyalar & Grafiklar -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Chap Ustun: Form va Tranzaksiyalar Jadvali (2 Ustun) -->
+                <div class="lg:col-span-2 space-y-8">
+                    
+                    <!-- Yangi Tranzaksiya Qo'shish Paneli -->
+                    <div class="glass-panel p-6">
+                        <div class="flex items-center justify-between mb-5">
+                            <h2 class="text-base font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-circle-plus text-brand-400"></i> Yangi Tranzaksiya Kiritish
+                            </h2>
+                            <span class="text-xs text-slate-400">Tezkor saqlash</span>
+                        </div>
+
+                        <form id="transaction-form" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Nomi -->
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Tavsif / Tranzaksiya Nomi</label>
+                                <input type="text" id="tx-name" placeholder="Masalan: Oylik maosh, Supermarket, Yoqilg'i..." required class="form-input text-sm">
+                            </div>
+
+                            <!-- Summa -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Summa (so'm)</label>
+                                <input type="number" id="tx-amount" placeholder="Masalan: 500000" min="1" max="1000000000000" required class="form-input text-sm font-semibold">
+                            </div>
+
+                            <!-- Turi (Kirim / Chiqim / Transfer) -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Amaliyot Turi</label>
+                                <select id="tx-type" class="form-select text-sm font-medium">
+                                    <option value="income">Kirim (+)</option>
+                                    <option value="expense" selected>Chiqim (-)</option>
+                                </select>
+                            </div>
+
+                            <!-- Kategoriya -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Kategoriya</label>
+                                <select id="tx-category" class="form-select text-sm">
+                                    <!-- Populated dynamically based on type -->
+                                </select>
+                            </div>
+
+                            <!-- Hamyon / Hisob -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Hamyon / Hisob</label>
+                                <select id="tx-wallet" class="form-select text-sm">
+                                    <!-- Populated from wallets list -->
+                                </select>
+                            </div>
+
+                            <!-- Sana va Qo'shimcha Izoh -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Sana</label>
+                                <input type="date" id="tx-date" class="form-input text-sm">
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block text-xs font-semibold text-slate-400 mb-1">Teglar (#oila, #ish, #xarid)</label>
+                                <input type="text" id="tx-tags" placeholder="#shaxsiy #muhim" class="form-input text-sm">
+                            </div>
+
+                            <div class="sm:col-span-3 pt-2">
+                                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold shadow-xl">
+                                    <i class="fa-solid fa-floppy-disk"></i> Tranzaksiyani Saqlash & Hisobga Olish
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Tranzaksiyalar Tarixi Jadvali -->
+                    <div class="glass-panel p-6">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-200 flex items-center gap-2">
+                                    <i class="fa-solid fa-clock-rotate-left text-brand-400"></i> Tranzaksiyalar Tarixi
+                                </h2>
+                                <p class="text-xs text-slate-400 mt-0.5" id="tx-count-label">Jami 0 ta tranzaksiya</p>
+                            </div>
+
+                            <!-- Qidiruv va Filtrlash paneli -->
+                            <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                                <div class="relative flex-grow sm:flex-grow-0">
+                                    <input type="text" id="search-input" placeholder="Qidirish (nomi, teg)..." class="form-input text-xs pl-8 pr-3 py-1.5 w-full sm:w-44">
+                                    <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-500 text-xs"></i>
+                                </div>
+                                <select id="filter-select" class="form-select text-xs py-1.5 w-auto">
+                                    <option value="all">Barcha Turlar</option>
+                                    <option value="income">Faqat Kirim</option>
+                                    <option value="expense">Faqat Chiqim</option>
+                                </select>
+                                <select id="filter-wallet-select" class="form-select text-xs py-1.5 w-auto">
+                                    <option value="all">Barcha Hamyonlar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Tranzaksiyalar Jadvali -->
+                        <div class="overflow-x-auto max-h-96 overflow-y-auto pr-1">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-700/80 text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+                                        <th class="py-3 px-3">Tranzaksiya</th>
+                                        <th class="py-3 px-3">Kategoriya</th>
+                                        <th class="py-3 px-3">Hamyon</th>
+                                        <th class="py-3 px-3">Sana</th>
+                                        <th class="py-3 px-3">Summa</th>
+                                        <th class="py-3 px-3 text-right">Amal</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transaction-list" class="divide-y divide-slate-800 text-sm">
+                                    <!-- JS rows -->
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Jadval osti amallari -->
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800 mt-4 text-xs text-slate-400">
+                            <div class="flex items-center gap-2">
+                                <button onclick="exportToCSV()" class="hover:text-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-file-csv text-emerald-400"></i> CSV yuklab olish
+                                </button>
+                                <span>•</span>
+                                <button onclick="window.print()" class="hover:text-slate-200 transition flex items-center gap-1">
+                                    <i class="fa-solid fa-print text-indigo-400"></i> Chop etish
+                                </button>
+                            </div>
+                            <button onclick="clearAllTransactionsConfirm()" class="text-rose-400 hover:text-rose-300 transition">
+                                <i class="fa-solid fa-trash text-xs"></i> Tarixni tozalash
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- O'ng Ustun: Diagrammalar va Budjet Metriklari (1 Ustun) -->
+                <div class="space-y-8">
+                    
+                    <!-- Diagramma Bloki -->
+                    <div class="glass-panel p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-brand-400"></i> <span id="chart-title">Moliya Statistikasi</span>
+                            </h2>
+                            
+                            <!-- Diagramma filtrlari -->
+                            <div class="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-700 text-xs">
+                                <button type="button" id="chart-tab-all" class="chart-tab px-2.5 py-1 rounded-lg font-medium transition bg-brand-600 text-white shadow">
+                                    Umumiy
+                                </button>
+                                <button type="button" id="chart-tab-income" class="chart-tab px-2.5 py-1 rounded-lg font-medium transition text-slate-400 hover:text-slate-200">
+                                    Daromad
+                                </button>
+                                <button type="button" id="chart-tab-expense" class="chart-tab px-2.5 py-1 rounded-lg font-medium transition text-slate-400 hover:text-slate-200">
+                                    Xarajat
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="relative w-full h-64">
+                            <canvas id="expenseChart"></canvas>
+                            <p id="chart-empty-state" class="hidden absolute inset-0 flex items-center justify-center text-center text-xs text-slate-500 px-8">
+                                Hozircha ma'lumotlar mavjud emas. Tranzaksiya kiritilgach diagramma paydo bo'ladi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Oylik Budjet Maqsadi & Progress -->
+                    <div class="glass-panel p-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-bullseye text-brand-400"></i> Oylik Budjet Nazorati
+                            </h2>
+                            <button onclick="editBudgetLimitPrompt()" class="text-xs text-brand-400 hover:underline">O'zgartirish</button>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-400 mb-1.5">
+                                <span>Xarajat / Limit</span>
+                                <span id="budget-limit-text" class="font-bold text-slate-200">0 / 5,000,000 so'm</span>
+                            </div>
+                            <div class="progress-track">
+                                <div id="budget-progress" class="progress-fill bg-brand-500" style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between items-center mt-2 text-[11px] text-slate-500">
+                                <span id="budget-status-text">Xavfsiz daraja</span>
+                                <span id="budget-remaining-text">Qolgan: 5,000,000 so'm</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Yaqinlashib Kelayotgan Obunalar / To'lovlar -->
+                    <div class="glass-panel p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-sm font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-bell text-amber-400"></i> Yaqin To'lovlar
+                            </h3>
+                            <button onclick="switchMainTab('recurring')" class="text-xs text-brand-400 hover:underline">Barchasi</button>
+                        </div>
+                        <div id="dashboard-upcoming-bills" class="space-y-3">
+                            <!-- Dynamic items -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ================================================================
+             TAB 2: HAMYONLAR VA HISOBLAR (WALLETS)
+             ================================================================ -->
+        <section id="tab-wallets" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-wallet text-brand-500"></i> Hamyonlar & Hisoblar Boshqaruvi
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Barcha bank kartalari, naqd pullar va jamg'armalaringiz bir joyda</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="openModal('modal-transfer')" class="btn-secondary text-xs">
+                        <i class="fa-solid fa-arrow-right-arrow-left text-xs"></i> Hamyonlararo O'tkazma
+                    </button>
+                    <button onclick="openModal('modal-wallet')" class="btn-primary text-xs">
+                        <i class="fa-solid fa-plus text-xs"></i> Yangi Hamyon Qo'shish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Wallets Grid -->
+            <div id="wallets-full-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic cards with gradients -->
+            </div>
+
+            <!-- Transfer History Section -->
+            <div class="glass-panel p-6">
+                <h3 class="text-base font-bold text-slate-200 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-brand-400"></i> Hamyonlar O'rtasidagi O'tkazmalar
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400">
+                                <th class="py-2.5 px-3">Sana</th>
+                                <th class="py-2.5 px-3">Qayerdan</th>
+                                <th class="py-2.5 px-3">Qayerga</th>
+                                <th class="py-2.5 px-3">Summa</th>
+                                <th class="py-2.5 px-3">Izoh</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transfer-history-list" class="divide-y divide-slate-800 text-slate-300">
+                            <!-- Dynamic transfer rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: JAMG'ARMA MAQSADLARI (GOALS)
+             ================================================================ -->
+        <section id="tab-goals" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-cyan-400"></i> Jamg'arma va Moliyaviy Maqsadlar
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Orzularingiz uchun pul to'plang va progressni real vaqtda kuzating</p>
+                </div>
+                <button onclick="openModal('modal-goal')" class="btn-primary text-xs">
+                    <i class="fa-solid fa-plus text-xs"></i> Yangi Maqsad Qo'shish
+                </button>
+            </div>
+
+            <!-- Goals Grid -->
+            <div id="goals-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic goals cards -->
+            </div>
+
+            <div class="glass-panel p-6">
+                <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-clock-rotate-left text-cyan-400"></i>
+                    <span id="goal-history-title">Bajarilgan Maqsadlar Tarixi</span>
+                </h3>
+                <div id="goal-history-list" class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 4: KENGAYTIRILGAN ANALITIKA (ANALYTICS)
+             ================================================================ -->
+        <section id="tab-analytics" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line text-brand-500"></i> Kengaytirilgan Analitika & Trendlar
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Oylik dinamika, sof daromad o'sishi va xarajatlar tahlili</p>
+                </div>
+            </div>
+
+            <!-- 2 ta Katta Diagramma -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Trend Line Chart -->
+                <div class="glass-panel p-6">
+                    <h3 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-area text-indigo-400"></i> Balans va Sof Jamg'arma Trendi
+                    </h3>
+                    <div class="relative w-full h-72">
+                        <canvas id="trendLineChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Comparison Bar Chart -->
+                <div class="glass-panel p-6">
+                    <h3 class="text-sm font-bold text-slate-200 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-simple text-emerald-400"></i> Kirim va Chiqim Taqsimoti
+                    </h3>
+                    <div class="relative w-full h-72">
+                        <canvas id="comparisonBarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kategoriyalar Chuqur Tahlili Jadvali -->
+            <div class="glass-panel p-6">
+                <h3 class="text-base font-bold text-slate-200 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-table-list text-brand-400"></i> Barcha Kategoriyalar Bo'yicha Statistika
+                </h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead>
+                            <tr class="border-b border-slate-700 text-slate-400 font-bold uppercase">
+                                <th class="py-3 px-3">Kategoriya</th>
+                                <th class="py-3 px-3">Turi</th>
+                                <th class="py-3 px-3">Tranzaksiyalar Soni</th>
+                                <th class="py-3 px-3">Jami Miqdor</th>
+                                <th class="py-3 px-3">Ulashuv (%)</th>
+                            </tr>
+                        </thead>
+                        <tbody id="analytics-categories-table" class="divide-y divide-slate-800">
+                            <!-- Dynamic category analysis -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 5: AI MOLIYAVIY MASLAHATChI (AI ADVISOR)
+             ================================================================ -->
+        <section id="tab-ai-advisor" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-400"></i> AI Moliyaviy Maslahatchi & Tahlil
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Sun'iy intellekt asosida shaxsiy byudjet tahlili va tavsiyalar</p>
+                </div>
+                <button onclick="refreshAIInsights()" class="btn-primary text-xs">
+                    <i class="fa-solid fa-arrows-rotate text-xs"></i> Qayta Tahlil Qilish
+                </button>
+            </div>
+
+            <!-- AI Health & Forecast Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Health Score Card -->
+                <div class="glass-panel p-6 border-l-4 border-amber-400 space-y-3">
+                    <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Moliyaviy Salomatlik</span>
+                    <div class="flex items-baseline gap-2">
+                        <span id="ai-health-score" class="text-4xl font-black text-slate-100">85</span>
+                        <span class="text-xs text-slate-400">/ 100 ball</span>
+                    </div>
+                    <p id="ai-health-text" class="text-xs text-slate-300 leading-relaxed">
+                        Sizning daromadingiz xarajatlaringizdan ancha yuqori va budjet me'yorida boshqarilmoqda.
+                    </p>
+                </div>
+
+                <!-- Next Month Forecast -->
+                <div class="glass-panel p-6 border-l-4 border-indigo-400 space-y-3">
+                    <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Keyingi Oy Prognozi</span>
+                    <h3 id="ai-forecast-amount" class="text-2xl font-black text-indigo-300">~0 so'm</h3>
+                    <p id="ai-forecast-text" class="text-xs text-slate-300 leading-relaxed">
+                        Hozirgi xarajatlar dinamikasi bo'yicha keyingi oy kutilayotgan sarf hisoblanmoqda.
+                    </p>
+                </div>
+
+                <!-- Overspending Warnings -->
+                <div class="glass-panel p-6 border-l-4 border-rose-400 space-y-3">
+                    <span class="text-xs font-bold text-rose-400 uppercase tracking-wider">Isrofgarchilik Xavfi</span>
+                    <h3 id="ai-warning-title" class="text-base font-bold text-slate-100">Barqaror</h3>
+                    <p id="ai-warning-text" class="text-xs text-slate-300 leading-relaxed">
+                        Xavfli toifadagi ortiqcha sarf-xarajatlar aniqlanmadi.
+                    </p>
+                </div>
+            </div>
+
+            <!-- AI Shaxsiy Tavsiyalar Ro'yxati -->
+            <div class="glass-panel p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-lightbulb text-amber-400"></i> AI Tavsiyalar va Tejash Strategiyalari
+                </h3>
+                <div id="ai-recommendations-list" class="space-y-3">
+                    <!-- Dynamic recommendations -->
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-200 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-cyan-400"></i>
+                    <span id="ai-chat-title">AI bilan Suhbat</span>
+                </h3>
+                <div id="ai-chat-messages" class="h-56 overflow-y-auto space-y-3 rounded-xl bg-slate-950/40 p-4 border border-slate-800">
+                    <div class="max-w-[85%] rounded-xl rounded-tl-sm bg-slate-800 px-4 py-3 text-xs text-slate-200">
+                        Salom! Rejangiz, xarajatlaringiz yoki maqsadlaringiz bo'yicha savol bering.
+                    </div>
+                </div>
+                <form id="ai-chat-form" class="flex gap-2">
+                    <input id="ai-chat-input" type="text" class="form-input flex-grow text-sm" placeholder="Masalan: Oyiga qancha tejashim kerak?" autocomplete="off">
+                    <button type="submit" class="btn-primary px-4"><i class="fa-solid fa-paper-plane"></i></button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 6: DOIMIY TO'LOVLAR & OBUNALAR (RECURRING)
+             ================================================================ -->
+        <section id="tab-recurring" class="tab-content space-y-8">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-black text-slate-100 flex items-center gap-2">
+                        <i class="fa-solid fa-repeat text-indigo-400"></i> Doimiy To'lovlar & Obunalar
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-1">Kommunal, internet, ijara va obuna to'lovlarini avtomatlashtiring</p>
+                </div>
+                <button onclick="openModal('modal-recurring')" class="btn-primary text-xs">
+                    <i class="fa-solid fa-plus text-xs"></i> Yangi Obuna Qo'shish
+                </button>
+            </div>
+
+            <!-- Subscriptions Grid -->
+            <div id="recurring-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic cards -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ====================================================================
+         MODALS SYSTEM
+         ==================================================================== -->
+
+    <!-- 1. MODAL: Yangi Tranzaksiya -->
+    <div id="modal-transaction" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-receipt text-brand-400"></i> Yangi Amaliyot Kiritish
+                </h3>
+                <button onclick="closeModal('modal-transaction')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="modal-transaction-form" class="space-y-4 pt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Nomi / Tavsif</label>
+                    <input type="text" id="modal-tx-name" placeholder="Masalan: Maosh, Restoran..." required class="form-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Summa (so'm)</label>
+                        <input type="number" id="modal-tx-amount" placeholder="0" min="1" required class="form-input text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Turi</label>
+                        <select id="modal-tx-type" class="form-select text-sm">
+                            <option value="income">Kirim (+)</option>
+                            <option value="expense" selected>Chiqim (-)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Kategoriya</label>
+                        <select id="modal-tx-category" class="form-select text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Hamyon</label>
+                        <select id="modal-tx-wallet" class="form-select text-sm"></select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Sana</label>
+                        <input type="date" id="modal-tx-date" class="form-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Teglar</label>
+                        <input type="text" id="modal-tx-tags" placeholder="#oila #restoran" class="form-input text-sm">
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold mt-2">
+                    <i class="fa-solid fa-check"></i> Saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. MODAL: Yangi Hamyon -->
+    <div id="modal-wallet" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-wallet text-brand-400"></i> Yangi Hamyon / Karta Qo'shish
+                </h3>
+                <button onclick="closeModal('modal-wallet')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="modal-wallet-form" class="space-y-4 pt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Hamyon Nomi</label>
+                    <input type="text" id="wallet-name" placeholder="Masalan: Uzcard Asaka, Naqd Pul..." required class="form-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Boshlang'ich Balans (so'm)</label>
+                        <input type="number" id="wallet-balance" placeholder="0" min="0" required class="form-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Turi</label>
+                        <select id="wallet-type" class="form-select text-sm">
+                            <option value="bank">Bank Kartasi (Uzcard/Humo)</option>
+                            <option value="cash">Naqd Pul</option>
+                            <option value="savings">Jamg'arma / Depozit</option>
+                            <option value="crypto">Kriptovalyuta</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Rang / Dizayn Uslubi</label>
+                    <select id="wallet-color" class="form-select text-sm">
+                        <option value="wallet-grad-1">Moviy / Neon Indigo</option>
+                        <option value="wallet-grad-2">Zumrad Yashil</option>
+                        <option value="wallet-grad-3">Binafsharang / Pushti</option>
+                        <option value="wallet-grad-4">Oltin / Qahrabo</option>
+                        <option value="wallet-grad-5">OLED Qora / Titan</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold mt-2">
+                    <i class="fa-solid fa-plus"></i> Hamyonni Yaratish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 3. MODAL: Hamyonlararo O'tkazma -->
+    <div id="modal-transfer" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-right-arrow-left text-brand-400"></i> Hamyonlar O'rtasida O'tkazma
+                </h3>
+                <button onclick="closeModal('modal-transfer')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="modal-transfer-form" class="space-y-4 pt-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Qaysi hamyondan</label>
+                        <select id="transfer-from" class="form-select text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Qaysi hamyonga</label>
+                        <select id="transfer-to" class="form-select text-sm"></select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">O'tkazma Summasi (so'm)</label>
+                    <input type="number" id="transfer-amount" placeholder="0" min="1" required class="form-input text-sm font-bold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Izoh</label>
+                    <input type="text" id="transfer-note" placeholder="Masalan: Kartadan naqd yechib olish" class="form-input text-sm">
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold mt-2">
+                    <i class="fa-solid fa-paper-plane"></i> O'tkazmani Amalga Oshirish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 4. MODAL: Yangi Maqsad -->
+    <div id="modal-goal" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-bullseye text-cyan-400"></i> Yangi Jamg'arma Maqsadi
+                </h3>
+                <button onclick="closeModal('modal-goal')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="modal-goal-form" class="space-y-4 pt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Maqsad Nomi</label>
+                    <input type="text" id="goal-name" placeholder="Masalan: Yangi noutbuk, Avtomobil, Sayohat..." required class="form-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Kerakli Summa (so'm)</label>
+                        <input type="number" id="goal-target" placeholder="0" min="1000" required class="form-input text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Mavjud Summa (so'm)</label>
+                        <input type="number" id="goal-current" placeholder="0" min="0" class="form-input text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">Muddat (Deadline)</label>
+                    <input type="date" id="goal-deadline" class="form-input text-sm">
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold mt-2">
+                    <i class="fa-solid fa-flag-checkered"></i> Maqsadni Saqlash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. MODAL: Yangi Obuna / To'lov -->
+    <div id="modal-recurring" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-repeat text-indigo-400"></i> Yangi Doimiy To'lov / Obuna
+                </h3>
+                <button onclick="closeModal('modal-recurring')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="modal-recurring-form" class="space-y-4 pt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">To'lov / Xizmat Nomi</label>
+                    <input type="text" id="recurring-name" placeholder="Masalan: Uy ijarasi, Wi-Fi internet, Netflix..." required class="form-input text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Summa (so'm)</label>
+                        <input type="number" id="recurring-amount" placeholder="0" min="1" required class="form-input text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Davriylik</label>
+                        <select id="recurring-period" class="form-select text-sm">
+                            <option value="monthly">Har oy</option>
+                            <option value="weekly">Har hafta</option>
+                            <option value="yearly">Har yil</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Navbatdagi To'lov Kuni</label>
+                        <input type="date" id="recurring-date" required class="form-input text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-400 mb-1">Kategoriya</label>
+                        <select id="recurring-category" class="form-select text-sm">
+                            <option value="Kommunal">Kommunal to'lovlar</option>
+                            <option value="Ko'ngilochar">Ko'ngilochar</option>
+                            <option value="Ta'lim">Ta'lim</option>
+                            <option value="Boshqa_chiqim">Boshqa xarajat</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold mt-2">
+                    <i class="fa-solid fa-plus"></i> Obunani Ro'yxatga Olish
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 6. MODAL: Obuna To'lovi -->
+    <div id="modal-payment" class="modal-backdrop">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-700">
+                <h3 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                    <i class="fa-solid fa-credit-card text-indigo-400"></i> Obuna To'lovini Tasdiqlash
+                </h3>
+                <button onclick="closeModal('modal-payment')" class="text-slate-400 hover:text-slate-200">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <form id="payment-form" class="space-y-4 pt-4">
+                <input type="hidden" id="payment-recurring-id">
+                <div class="rounded-xl border border-slate-700 bg-slate-900/50 p-4">
+                    <p id="payment-service-name" class="font-bold text-slate-100"></p>
+                    <p id="payment-service-amount" class="mt-1 text-lg font-black text-rose-400"></p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1">To'lov kartasi / hamyoni</label>
+                    <select id="payment-wallet" class="form-select text-sm"></select>
+                </div>
+                <button type="submit" class="w-full btn-primary py-3 text-sm font-bold">
+                    <i class="fa-solid fa-lock"></i> Xavfsiz To'lash
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Maqsad tugallangani munosabati bilan tabrik -->
+    <div id="modal-celebration" class="modal-backdrop">
+        <div class="modal-content p-7 text-center">
+            <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-400 text-4xl">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 id="celebration-title" class="mt-5 text-2xl font-black text-slate-100">Tabriklaymiz!</h3>
+            <p id="celebration-message" class="mt-2 text-sm text-slate-400"></p>
+            <button onclick="closeModal('modal-celebration')" class="btn-primary mt-6 px-6 py-2.5 text-sm">Ajoyib</button>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         COMMAND PALETTE (CTRL + K)
+         ==================================================================== -->
+    <div id="command-palette" class="command-palette-backdrop">
+        <div class="command-palette-box p-4">
+            <div class="flex items-center gap-3 pb-3 border-b border-slate-700">
+                <i class="fa-solid fa-magnifying-glass text-slate-400"></i>
+                <input type="text" id="command-input" placeholder="Buyruq yoki sahifani qidiring (masalan: Yangi amaliyot, Hamyonlar, Analitika)..." class="w-full bg-transparent text-sm text-slate-100 outline-none">
+                <button type="button" id="command-close-btn" class="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded border border-slate-700 hover:text-slate-200 transition" title="Qidiruv oynasini yopish">ESC</button>
+            </div>
+            <div id="command-results" class="py-3 space-y-1 max-h-72 overflow-y-auto text-xs">
+                <!-- Command list -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container"></div>
+
+    <!-- ====================================================================
+         FOOTER
+         ==================================================================== -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-8 text-center text-xs text-slate-500 mt-16">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-300">ExpensePro AI Enterprise</span>
+                <span>•</span>
+                <span>Maxfiy & Xavfsiz Mahalliy Xotira</span>
+            </div>
+            <p>&copy; 2026 ExpensePro AI. Barcha huquqlar himoyalangan. Professional Moliya Platformasi.</p>
+        </div>
+    </footer>
+
+    <!-- Custom Logic Script -->
+    <script src="script.js"></script>
+</body>
+</html>

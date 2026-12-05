@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0a1a" />
+    <title>Kosmik Ferma — begona sayyorada omon qolish o'yini</title>
+    <meta name="description" content="Brauzerda ishlaydigan 3D omon qolish o'yini: daraxt kesing, uy quring, ferma yarating va robotlarni ishga tushiring." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="./assets/main-YVVKBkph.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/quests-B3kox5c8.js">
+    <link rel="stylesheet" crossorigin href="./assets/main-DZ8mKYrl.css">
+  </head>
+  <body>
+    <canvas id="stars" aria-hidden="true"></canvas>
+    <header class="nav">
+      <a class="brand" href="#top"><img class="brand-ic" src="./favicon.svg" alt="" width="30" height="30" /> Kosmik Ferma</a>
+      <nav>
+        <a href="#xususiyatlar">Xususiyatlar</a>
+        <a href="#sikl">O'yin sikli</a>
+        <a href="#boshqaruv">Boshqaruv</a>
+        <a href="#savollar">Savollar</a>
+      </nav>
+      <a class="btn primary sm" href="./play.html"><i data-icon="play"></i> O'ynash</a>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-txt">
+          <span class="pill"><i data-icon="gamepad"></i> Brauzerda · Bepul · Yuklab olish shart emas</span>
+          <h1>Begona sayyorada<br /><span class="grad">o'z koloniyangizni</span> quring</h1>
+          <p>Kemangiz Nova-7 sayyorasiga qulab tushdi. Daraxt kesing, asboblar yasang, uy quring, kislorod generatorini ishga tushiring va robotlar boshqaradigan kosmik ferma yarating. Birinchi shaxs ko'rinishidagi to'liq 3D omon qolish o'yini.</p>
+          <div class="cta">
+            <a class="btn primary big" href="./play.html"><i data-icon="play"></i> Hoziroq o'ynash</a>
+            <a class="btn big" href="#sikl">Qanday o'ynaladi?</a>
+          </div>
+          <div class="counts" id="counts"></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="planet"><div class="ring"></div></div>
+          <div class="moon m1"></div>
+          <div class="moon m2"></div>
+          <div class="orb o1"><i data-icon="tree" data-color="#86efac"></i></div>
+          <div class="orb o2"><i data-icon="bot" data-color="#34d399"></i></div>
+          <div class="orb o3"><i data-icon="gem" data-color="#67e8f9"></i></div>
+          <div class="orb o4"><i data-icon="house" data-color="#c084fc"></i></div>
+          <div class="orb o5"><i data-icon="wheat" data-color="#7ad7ff"></i></div>
+        </div>
+      </section>
+
+      <section id="xususiyatlar" class="sec">
+        <h2>O'yinda nimalar bor?</h2>
+        <p class="lead">Mashhur omon qolish o'yinlaridagi barcha asosiy tizimlar — o'zbek tilida, original dunyoda.</p>
+        <div class="features">
+          <article><span class="fi"><i data-icon="eye" data-color="#a78bfa"></i></span><h3>Birinchi shaxs 3D</h3><p>Ochiq orol, halqali gigant sayyora, ikki oy, uchib yuruvchi meduzalar va porlayotgan o'rmonlar.</p></article>
+          <article><span class="fi"><i data-icon="heart" data-color="#fb7185"></i></span><h3>Omon qolish</h3><p>Sog'liq, ochlik va kislorod. Kislorod zonasidan chiqsangiz — vaqt cheklangan.</p></article>
+          <article><span class="fi"><i data-icon="hammer" data-color="#a78bfa"></i></span><h3>Hunarmandchilik</h3><p>Asboblar, qurol, qurilish bloklari, texnika va taomlar. Ustaxona va gulxan kerak bo'ladigan retseptlar.</p></article>
+          <article><span class="fi"><i data-icon="house" data-color="#c084fc"></i></span><h3>Erkin qurilish</h3><p>Pol, devor, eshik, deraza, tom va zinapoya — katakka o'zi tekislanadi. Ko'p qavatli uy quring.</p></article>
+          <article><span class="fi"><i data-icon="wheat" data-color="#7ad7ff"></i></span><h3>Ferma</h3><p>Ketmon bilan yer hayding, uch xil ekin eking, hosil yig'ing va undan taom pishiring.</p></article>
+          <article><span class="fi"><i data-icon="bot" data-color="#34d399"></i></span><h3>Robotlar va oflayn daromad</h3><p>Robot stansiyasi hosilni o'zi yig'adi va qayta ekadi — siz o'yindan chiqib ketganingizda ham.</p></article>
+          <article><span class="fi"><i data-icon="moon" data-color="#c4b5fd"></i></span><h3>Kun va tun</h3><p>Tunda tungi maxluqlar chiqadi. Chiroq va gulxan ularni qo'rqitadi, devorlar himoya qiladi.</p></article>
+          <article><span class="fi"><i data-icon="save" data-color="#5eead4"></i></span><h3>Avtosaqlash</h3><p>Dunyo, uy, inventar va vazifalar brauzerda avtomatik saqlanadi. Ro'yxatdan o'tish shart emas.</p></article>
+        </div>
+      </section>
+
+      <section id="sikl" class="sec">
+        <h2>O'yin sikli</h2>
+        <p class="lead">19 ta vazifa sizni birinchi daraxtdan robot fermagacha qadam-baqadam olib boradi.</p>
+        <ol class="loop">
+          <li><i data-icon="axe"></i><b>Yig'ing</b><small>Daraxt, tosh, ruda, kristall, buta</small></li>
+          <li><i data-icon="hammer"></i><b>Yasang</b><small>Taxta, tayoq, asboblar, qurol</small></li>
+          <li><i data-icon="brick-wall"></i><b>Quring</b><small>Uy, ustaxona, generator</small></li>
+          <li><i data-icon="sprout"></i><b>Eking</b><small>Bug'doy, meva, qovoq</small></li>
+          <li><i data-icon="bot"></i><b>Avtomatlashtiring</b><small>Robotlar ishlaydi, siz kengayasiz</small></li>
+        </ol>
+        <div class="chain">
+          <div><i data-item="log"></i>Yog'och</div><i data-icon="arrow-right" class="op"></i><div><i data-item="plank"></i>Taxta</div><i data-icon="arrow-right" class="op"></i><div><i data-item="stick"></i>Tayoq</div><i data-icon="plus" class="op"></i><div><i data-item="stone"></i>Tosh</div><i data-icon="arrow-right" class="op"></i><div><i data-item="pick_stone"></i>Cho'kich</div><i data-icon="arrow-right" class="op"></i><div><i data-item="metal"></i>Metall</div><i data-icon="arrow-right" class="op"></i><div><i data-item="o2gen"></i>Generator</div>
+        </div>
+      </section>
+
+      <section id="boshqaruv" class="sec">
+        <h2>Boshqaruv</h2>
+        <div class="controls">
+          <div><kbd>W A S D</kbd>Yurish</div>
+          <div><kbd>Sichqoncha</kbd>Qarash</div>
+          <div><kbd>Shift</kbd>Yugurish</div>
+          <div><kbd>Probel</kbd>Sakrash</div>
+          <div><kbd>Chap tugma</kbd>Urish, kesish, yig'ish</div>
+          <div><kbd>O'ng tugma</kbd>Qo'yish, ekish, yeyish</div>
+          <div><kbd>E</kbd>Inventar va hunarmandchilik</div>
+          <div><kbd>1–9</kbd>Tezkor panel</div>
+          <div><kbd>R</kbd>Qurilishni burish</div>
+          <div><kbd>F</kbd>Tez ovqatlanish</div>
+          <div><kbd>M</kbd>Katta xarita</div>
+          <div><kbd>Esc</kbd>Pauza</div>
+        </div>
+        <p class="lead small">Telefonda ham ishlaydi: joystik va sensorli tugmalar avtomatik chiqadi.</p>
+      </section>
+
+      <section id="savollar" class="sec narrow">
+        <h2>Ko'p so'raladigan savollar</h2>
+        <details><summary>O'yin bepulmi?</summary><p>Ha, butunlay bepul va brauzerda ishlaydi. Hech narsa yuklab olish yoki ro'yxatdan o'tish shart emas.</p></details>
+        <details><summary>Progress saqlanadimi?</summary><p>Ha. O'yin har 15 soniyada va pauzada avtomatik saqlanadi. Keyingi safar "Davom etish" tugmasini bosing.</p></details>
+        <details><summary>Oflayn daromad qanday ishlaydi?</summary><p>Robot stansiyasi qursangiz, u 14 m radiusdagi ekinlarni yig'adi. O'yindan chiqib ketsangiz ham, qaytganingizda (8 soatgacha) hosil omborda kutib turadi.</p></details>
+        <details><summary>Maxluqlar qo'rqitmaydimi?</summary><p>Sozlamalarda "Tinch rejim"ni yoqsangiz, maxluqlar chiqmaydi — taqdimot yoki bolalar uchun qulay.</p></details>
+        <details><summary>Kompyuterim kuchsiz bo'lsa-chi?</summary><p>Sozlamalarda grafika sifatini "Past" qiling — o'yin ancha tez ishlaydi.</p></details>
+      </section>
+
+      <section class="final">
+        <h2>Sayyora sizni kutmoqda</h2>
+        <a class="btn primary big" href="./play.html"><i data-icon="play"></i> O'yinni boshlash</a>
+      </section>
+    </main>
+    <footer>
+      <span>© 2026 Kosmik Ferma · Akramov Axror</span>
+      <span>Three.js · TypeScript · Vite</span>
+    </footer>
+  </body>
+</html>
