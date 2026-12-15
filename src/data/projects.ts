@@ -4,6 +4,60 @@ const solo = { uz: 'Mustaqil loyiha', en: 'Solo project', ru: 'Собствен�
 
 export const projects: Project[] = [
   {
+    id: 'quizpop',
+    title: 'QuizPop',
+    year: '2026',
+    role: solo,
+    subtitle: {
+      uz: 'Real vaqtdagi ko‘p o‘yinchili viktorina platformasi',
+      en: 'Real-time multiplayer quiz platform',
+      ru: 'Платформа викторин для игры в реальном времени',
+    },
+    description: {
+      uz: "Katta ekranda savol, telefonda javob: o'yinchilar PIN yoki QR kod bilan kirib, real vaqtda bellashadi.",
+      en: 'Questions on the big screen, answers on phones: players join with a PIN or QR code and compete in real time.',
+      ru: 'Вопросы на большом экране, ответы с телефонов: игроки входят по PIN или QR-коду и соревнуются в реальном времени.',
+    },
+    longDescription: {
+      uz: "QuizPop — to'liq stekli (frontend + backend) viktorina platformasi. O'qituvchi viktorina tuzadi va o'yinni katta ekranda boshlaydi, o'quvchilar telefondan PIN yoki QR kod orqali ro'yxatdan o'tmasdan qo'shiladi. Savollar 6 xil: test, to'g'ri/noto'g'ri, so'rovnoma, javobni yozish, tartiblash va sonni topish. Ballar va vaqt serverda hisoblanadi, to'g'ri javob o'yinchiga oldindan yuborilmaydi. O'yinchilar 16 ta 3D uslubdagi personaj va 10 ta bosh kiyimdan tanlaydi. Python, JavaScript, C++, Java, SQL, Git va boshqa mavzularda 108 ta tayyor IT savoli bor; natijalarni CSV qilib yuklab olish mumkin. Interfeys o'zbek, rus va ingliz tillarida.",
+      en: 'QuizPop is a full-stack quiz platform. A teacher builds a quiz and starts the game on a big screen; students join from their phones with a PIN or QR code, no sign-up needed. There are 6 question types: multiple choice, true/false, poll, typed answer, ordering and guess-the-number. Scores and timing are computed on the server and the correct answer is never sent to players early. Players pick one of 16 3D-style characters and 10 accessories. It ships 108 ready-made IT questions on Python, JavaScript, C++, Java, SQL, Git and more, and results can be exported as CSV. The interface is in Uzbek, Russian and English.',
+      ru: 'QuizPop — full-stack платформа викторин. Учитель создаёт викторину и запускает игру на большом экране, ученики подключаются с телефонов по PIN или QR-коду без регистрации. 6 типов вопросов: тест, верно/неверно, опрос, ввод ответа, упорядочивание и угадай число. Баллы и время считаются на сервере, правильный ответ не отправляется игрокам заранее. Игроки выбирают одного из 16 персонажей в 3D-стиле и 10 аксессуаров. Есть 108 готовых IT-вопросов по Python, JavaScript, C++, Java, SQL, Git и другим темам, результаты можно скачать в CSV. Интерфейс на узбекском, русском и английском.',
+    },
+    tech: ['React', 'TypeScript', 'Socket.IO', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS', 'Vitest'],
+    category: 'app',
+    status: 'done',
+    accent: 'from-fuchsia-500 to-orange-400',
+    demo: 'https://quizpop-web.onrender.com',
+    icon: 'pop',
+    features: [
+      {
+        uz: 'Real vaqtda o‘yin: PIN yoki QR kod bilan kirish, ro‘yxatdan o‘tmasdan',
+        en: 'Real-time games: join with a PIN or QR code, no sign-up',
+        ru: 'Игра в реальном времени: вход по PIN или QR-коду без регистрации',
+      },
+      {
+        uz: '6 xil savol turi: test, so‘rovnoma, javob yozish, tartiblash, sonni topish',
+        en: '6 question types: choice, poll, typed answer, ordering, guess the number',
+        ru: '6 типов вопросов: тест, опрос, ввод ответа, порядок, угадай число',
+      },
+      {
+        uz: '16 ta 3D uslubdagi personaj va 10 ta bosh kiyim',
+        en: '16 3D-style characters and 10 accessories',
+        ru: '16 персонажей в 3D-стиле и 10 аксессуаров',
+      },
+      {
+        uz: '108 ta tayyor IT savoli: Python, JavaScript, C++, Java, SQL, Git',
+        en: '108 ready-made IT questions: Python, JavaScript, C++, Java, SQL, Git',
+        ru: '108 готовых IT-вопросов: Python, JavaScript, C++, Java, SQL, Git',
+      },
+      {
+        uz: 'Uch til, natijalar tarixi va CSV eksport, 300 dan ortiq avtomatik test',
+        en: 'Three languages, results history and CSV export, 300+ automated tests',
+        ru: 'Три языка, история результатов и экспорт в CSV, 300+ автотестов',
+      },
+    ],
+  },
+  {
     id: 'kosmik-ferma',
     title: 'Kosmik Ferma',
     year: '2026',

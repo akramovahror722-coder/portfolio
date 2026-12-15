@@ -12,6 +12,7 @@ import {
   Home,
   Layers,
   MessageCircle,
+  PartyPopper,
   Rocket,
   StickyNote,
   Ticket,
@@ -40,6 +41,7 @@ const icons: Record<string, LucideIcon> = {
   dumbbell: Dumbbell,
   graduation: GraduationCap,
   rocket: Rocket,
+  pop: PartyPopper,
 }
 
 export function ProjectIcon({ icon, className }: { icon: string; className?: string }) {
